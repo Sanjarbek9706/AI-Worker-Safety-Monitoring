@@ -1,0 +1,20 @@
+{
+  "name": "anjeon-ai-safety",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "npm install && cd ai-service && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "start": "concurrently -k -n ai,api,web -c yellow,blue,green \"npm:start:ai\" \"npm:start:api\" \"npm:start:web\"",
+    "start:ai": "cd ai-service && .venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000",
+    "start:api": "npm run start -w backend",
+    "start:web": "npm run start -w frontend",
+    "stop": "lsof -ti tcp:3000,3001,8000 -sTCP:LISTEN | xargs kill 2>/dev/null; echo \"To'xtatildi (3000, 3001, 8000)\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
