@@ -9,8 +9,9 @@ dist/
 next-env.d.ts
 *.tsbuildinfo
 
-# Model files (too large for git)
+# Model files (keep only the trained safety model)
 *.pt
+!ai-service/models/safety_detector.pt
 
 # Local output
 alerts/

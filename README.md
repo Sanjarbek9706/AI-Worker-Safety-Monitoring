@@ -44,11 +44,8 @@ Open it in Colab, choose **Runtime → Change runtime type → T4 GPU**, then ru
 
 - YOLO11n, trained on the Ultralytics Construction-PPE dataset (Google Colab, T4 GPU, 50 epochs)
 - Result on the validation set: mAP50 0.758, precision 0.865, recall 0.703
-- The model file is not in this repository. Put it here:
-
-```
-ai-service/models/safety_detector.pt
-```
+- The trained model is included: `ai-service/models/safety_detector.pt` (about 5.5 MB)
+- To train it again, run the Colab notebook and replace this file with the new `best.pt`
 
 ## Requirements
 
