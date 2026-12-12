@@ -12,6 +12,7 @@ next-env.d.ts
 # Model files (keep only the trained safety model)
 *.pt
 !ai-service/models/safety_detector.pt
+!ai-service/models/fire_smoke.pt
 
 # Local output
 alerts/
