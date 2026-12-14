@@ -55,10 +55,9 @@ It works on a GPU or a CPU runtime. On a CPU the live camera is slower (about 1â
 
 Fire and smoke model (Colab notebook):
 
-- YOLO11n, trained on the D-Fire dataset (14,122 images) plus 800 construction photos with no fire, so yellow helmets and orange vests are not taken for fire
-- Result on the validation set: mAP50 0.715 (smoke 0.782, fire 0.648)
-- On 200 construction photos with no fire: 0 false fire and 0 false smoke alerts
-- The model file is not in this repository yet. When it is added as `ai-service/models/fire_smoke.pt`, the notebook loads it automatically
+- The notebook looks for a model in this order: the one trained in the current Colab session, then `ai-service/models/fire_smoke.pt` in this repository, then a ready model from Hugging Face: [rabahdev/fire-smoke-yolov8n](https://huggingface.co/rabahdev/fire-smoke-yolov8n) (YOLOv8n fine-tuned on D-Fire, AGPL-3.0)
+- Our check of the Hugging Face model at confidence 0.5: fire found in 140 of 150 D-Fire fire images; on 200 construction photos with no fire, 1 false fire and 2 false smoke alerts. The live camera also needs fire in 3 of the last 5 frames before it alerts
+- Our own model (training cell in the notebook): YOLO11n on D-Fire (14,122 images) plus 800 construction photos with no fire; mAP50 0.715 (smoke 0.782, fire 0.648); 0 false alerts on the same 200 construction photos
 
 ## Requirements
 
